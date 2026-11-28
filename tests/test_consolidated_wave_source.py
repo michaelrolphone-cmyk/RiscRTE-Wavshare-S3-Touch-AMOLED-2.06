@@ -21,7 +21,25 @@ class SourceTrees(unittest.TestCase):
         assert len(additions)==49
         self.capture=dict(self.base,**{p:('100644','b'*40) for p in additions})
         self.current=dict(self.capture,**{p:('100644','c'*40) for p in q.NEW})
-    def validate(self):q.validate_trees(self.base,self.capture,self.current)
+        self.history = {q.HISTORY_PREFIX + 'fixture.txt': ('100644', 'e'*40),
+                        q.HISTORY_WORKFLOW: ('100644', 'f'*40)}
+        self.current.update(self.history)
+    def validate(self):q.validate_trees(self.base,self.capture,self.current,self.history)
+    def test_history_filter_excludes_active_source(self):
+        self.assertEqual(q.history_inventory(self.current), self.history)
+    def test_undeclared_history_path_rejected(self):
+        self.current[q.HISTORY_PREFIX + 'unapproved.txt'] = ('100644', 'a'*40)
+        with self.assertRaisesRegex(ValueError,'unadmitted'):self.validate()
+    def test_missing_history_path_rejected(self):
+        self.current.pop(q.HISTORY_PREFIX + 'fixture.txt')
+        with self.assertRaisesRegex(ValueError,'Missing'):self.validate()
+    def test_changed_history_blob_and_workflow_mode_rejected(self):
+        for path, override in [(q.HISTORY_PREFIX + 'fixture.txt', ('100644', 'd'*40)),
+                               (q.HISTORY_WORKFLOW, ('100755', 'f'*40))]:
+            with self.subTest(path=path):
+                self.current[path] = override
+                with self.assertRaisesRegex(ValueError,'Archived source'):self.validate()
+                self.current[path] = self.history[path]
     def test_union(self):self.validate()
     def test_production_change(self):
         self.current['production.c']=('100644','d'*40)

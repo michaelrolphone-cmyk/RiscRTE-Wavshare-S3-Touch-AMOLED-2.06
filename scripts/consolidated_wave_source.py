@@ -13,6 +13,11 @@ LOGGING_BASE = '9a98e763d783d795fc441b50adabe80d03341ed8'
 ROOT = Path(__file__).resolve().parents[1]
 NEW = {'scripts/consolidated_wave_source.py', 'tests/test_consolidated_wave_source.py',
        'docs/consolidation/20261022.json', '.github/workflows/consolidated-wave.yml'}
+# This immutable snapshot contains the exact dormant source archive and its
+# read-only evidence retention workflow. It does not admit new active sources.
+HISTORY_CAPTURE = '65d4bff3062af4d50e1b6880fce9d391f1c38210'
+HISTORY_WORKFLOW = '.github/workflows/preserve-native-evidence.yml'
+HISTORY_PREFIX = 'docs/waveshare-source-history/'
 INTEGRATION = NEW | {'scripts/qualify_t039_wave_product.py',
     'scripts/qualify_t039_xtensa_relocations.py', 'tests/test_t039_wave_product.py',
     '.github/workflows/t039-wave-product.yml', '.github/workflows/t039-xtensa-relocation.yml',
@@ -45,11 +50,19 @@ def inventory(root, revision):
     return result
 
 
-def validate_trees(base, capture, current):
+def history_inventory(tree):
+    return {path: entry for path, entry in tree.items()
+            if path.startswith(HISTORY_PREFIX) or path == HISTORY_WORKFLOW}
+
+
+def validate_trees(base, capture, current, history):
     additions = set(capture) - set(base)
     require(len(additions) == 49 and set(base) <= set(capture), 'Original capture coverage differs')
     require(all(capture[p] == entry for p, entry in base.items()), 'Original capture changes main')
-    require(set(current) == set(capture) | NEW, 'Missing or unadmitted source path')
+    require(not (set(history) & (set(capture) | NEW)), 'History overlaps original source')
+    require(set(current) == set(capture) | NEW | set(history), 'Missing or unadmitted source path')
+    for path, identity in history.items():
+        require(current[path] == identity, 'Archived source or workflow differs: ' + path)
     for path, identity in capture.items():
         if path not in INTEGRATION:
             require(current[path] == identity, 'Preserved source differs: ' + path)
@@ -90,7 +103,9 @@ def clean(root, expected=None):
 
 def validate(root=ROOT, expected=None):
     head = clean(root, expected)
-    validate_trees(inventory(root, BASE), inventory(root, CAPTURE), inventory(root, 'HEAD'))
+    history = history_inventory(inventory(root, HISTORY_CAPTURE))
+    require(len(history) == 72 and HISTORY_WORKFLOW in history, 'Archived source coverage differs')
+    validate_trees(inventory(root, BASE), inventory(root, CAPTURE), inventory(root, 'HEAD'), history)
     return head
 
 
