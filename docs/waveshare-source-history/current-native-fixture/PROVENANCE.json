@@ -1,0 +1,27 @@
+{
+  "pr": 13,
+  "head": "86876d56d5b60cce494c922916e8f22fbc553f2a",
+  "reported_base": "b9862e1379813a0914d4926ef59a3feb6fcf656a",
+  "root": "docs/waveshare-source-history/current-native-fixture",
+  "files": [
+    {
+      "original": "docs/native-idf61/CURRENT_RUNTIME_FIXTURE.md",
+      "path": "docs/waveshare-source-history/current-native-fixture/source/docs/native-idf61/CURRENT_RUNTIME_FIXTURE.md",
+      "mode": "100644",
+      "sha": "f22fb060bf79feddd188cd1c8df323bf5a2dcb24"
+    },
+    {
+      "original": "scripts/native_idf61_qualification.py",
+      "path": "docs/waveshare-source-history/current-native-fixture/source/scripts/native_idf61_qualification.py",
+      "mode": "100644",
+      "sha": "ac71796b7d3b8fc983cc14bbddaf5de14bfe1674"
+    },
+    {
+      "original": "tests/test_current_native_fixture.py",
+      "path": "docs/waveshare-source-history/current-native-fixture/source/tests/test_current_native_fixture.py",
+      "mode": "100644",
+      "sha": "edd9d52b5e15165c6da1714cc757c0c67f94cd51"
+    }
+  ],
+  "scope": "Historical source only, not an active product/workflow."
+}

@@ -1,0 +1,169 @@
+{
+  "pull_request": 1,
+  "head": "710b5ce480604ee5a21936af86d714ee5749c0c1",
+  "scope": "Exact already-published historical source and verification text only. Does not contain, release, fetch or transfer the held archives referenced by these receipts.",
+  "files": [
+    {
+      "original": "docs/shared-suite-20261013/README.md",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/README.md",
+      "mode": "100644",
+      "sha": "6609cf6d0050cc1040a57c8f8a125ed1b9e96712"
+    },
+    {
+      "original": "docs/shared-suite-20261013/final-verification.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/final-verification.json",
+      "mode": "100644",
+      "sha": "12eb235c44aa12bdf11788c7496dd7c8bfa1a658"
+    },
+    {
+      "original": "docs/shared-suite-20261013/held-artifacts.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/held-artifacts.json",
+      "mode": "100644",
+      "sha": "16ec7acf04abe2ec91768125b4b3991c64a70f17"
+    },
+    {
+      "original": "docs/shared-suite-20261013/qualification.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/qualification.json",
+      "mode": "100644",
+      "sha": "e9ed786b4e80f99537ef2c09085f5d9ddb7fc006"
+    },
+    {
+      "original": "docs/shared-suite-20261013/recovery/source-checkpoints.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/recovery/source-checkpoints.json",
+      "mode": "100644",
+      "sha": "21ebdfb3d057d8e49366ea7c18d92e741964b9f1"
+    },
+    {
+      "original": "docs/shared-suite-20261013/reproduction/card-admission.py",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/reproduction/card-admission.py",
+      "mode": "100644",
+      "sha": "1e2859d4f16f66dcb9b0d876b659dbbf9d256929"
+    },
+    {
+      "original": "docs/shared-suite-20261013/reproduction/checkpoint_sources.py",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/reproduction/checkpoint_sources.py",
+      "mode": "100644",
+      "sha": "54413fec9152ef1d35530956be36798ded71d4d5"
+    },
+    {
+      "original": "docs/shared-suite-20261013/reproduction/package_checkpoint.py",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/reproduction/package_checkpoint.py",
+      "mode": "100644",
+      "sha": "e3c1224f2a453ec9f1471a15b22fcf06f93a70ac"
+    },
+    {
+      "original": "docs/shared-suite-20261013/reproduction/verify_final.py",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/reproduction/verify_final.py",
+      "mode": "100644",
+      "sha": "831ac9396346ccbed119c3cf0be85c9e14b862ed"
+    },
+    {
+      "original": "docs/shared-suite-20261013/reproduction/watch-transition.py",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/reproduction/watch-transition.py",
+      "mode": "100644",
+      "sha": "e35e074ac8d8fb92ecbfb74d0a97590bedc7cce1"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/card-admission.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/card-admission.json",
+      "mode": "100644",
+      "sha": "a147caba4ae97168da1e9d3820872ff5ae41b5f1"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/files-roots.log",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/files-roots.log",
+      "mode": "100644",
+      "sha": "68cc5f93c5c18827ced7b6d3cf0fd121feabad9b"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/packed-alpha.log",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/packed-alpha.log",
+      "mode": "100644",
+      "sha": "26ef40c7af2ff69c9991bc03e17337007cb0ff53"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/packed-height.log",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/packed-height.log",
+      "mode": "100644",
+      "sha": "e756da9375ddea6d2e957965057d59b8af268cf0"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/packed-home-240.log",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/packed-home-240.log",
+      "mode": "100644",
+      "sha": "9b3c2fa7796b2844509f78e12b67ebac48914a07"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/packed-home-410.log",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/packed-home-410.log",
+      "mode": "100644",
+      "sha": "9b3c2fa7796b2844509f78e12b67ebac48914a07"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/removable-sanitized.log",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/removable-sanitized.log",
+      "mode": "100644",
+      "sha": "11ebc2cc92d727eb794a158dd0d1585a9f6f6d00"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/viewer-optional.log",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/viewer-optional.log",
+      "mode": "100644",
+      "sha": "8f2594cb35c150b3bd6c20f8af9dc6e907559b17"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/watch-final-normal.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/watch-final-normal.json",
+      "mode": "100644",
+      "sha": "e375cdd652db9ad6e78d629fc13615af7de619b8"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/watch-final-sanitized.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/watch-final-sanitized.json",
+      "mode": "100644",
+      "sha": "b7f1f9333b6f45bf78203da3763e5ca35a6056cf"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/watch-preserving-transition.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/watch-preserving-transition.json",
+      "mode": "100644",
+      "sha": "6a78703c36cca5c0520c3596cdfd1a416c6a9eac"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/wave-final-normal.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/wave-final-normal.json",
+      "mode": "100644",
+      "sha": "e63cd8ce7c9b8c8e65e5fca4d7b4f36f3784076c"
+    },
+    {
+      "original": "docs/shared-suite-20261013/tests/wave-final-sanitized.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/tests/wave-final-sanitized.json",
+      "mode": "100644",
+      "sha": "e63cd8ce7c9b8c8e65e5fca4d7b4f36f3784076c"
+    },
+    {
+      "original": "docs/shared-suite-20261013/update-regression.log",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/update-regression.log",
+      "mode": "100644",
+      "sha": "7c1d13ee9f8f4021ed4e6757944662ebc49cad8c"
+    },
+    {
+      "original": "docs/shared-suite-20261013/watch-assembly-final/factory.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/watch-assembly-final/factory.json",
+      "mode": "100644",
+      "sha": "5a05976176d1c61075d8ab976c9758f003ed5214"
+    },
+    {
+      "original": "docs/shared-suite-20261013/watch-sealed-final/sealed-store.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/watch-sealed-final/sealed-store.json",
+      "mode": "100644",
+      "sha": "d337f59220fa7851e3a7b28844580c1924c65645"
+    },
+    {
+      "original": "docs/shared-suite-20261013/waveshare-assembly-final/assembly.json",
+      "retained": "docs/waveshare-source-history/shared-suite-20261013/source/docs/shared-suite-20261013/waveshare-assembly-final/assembly.json",
+      "mode": "100644",
+      "sha": "ae32cd07f0069f5ed5c0f210d20489a8e97dfaa3"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "pr": 31,
+  "head": "97ca6157aa9c3bba7c7fee3858aa7d0ff896d13b",
+  "reported_base": "a6a85f7100aae7221e116a0e00200ea982338390",
+  "root": "docs/waveshare-source-history/native-provider-capacity",
+  "files": [
+    {
+      "original": ".github/workflows/shared-home-capacity.yml",
+      "path": "docs/waveshare-source-history/native-provider-capacity/source/.github/workflows/shared-home-capacity.yml",
+      "mode": "100644",
+      "sha": "6b1d2015b6279cb0f57a947ca3c99fa3abe45002"
+    },
+    {
+      "original": "docs/shared-home-capacity/source-pins.json",
+      "path": "docs/waveshare-source-history/native-provider-capacity/source/docs/shared-home-capacity/source-pins.json",
+      "mode": "100644",
+      "sha": "83de04cd9aa358e581252103f6e1521fc843b13a"
+    },
+    {
+      "original": "profiles/shared-home-capacity.cmake",
+      "path": "docs/waveshare-source-history/native-provider-capacity/source/profiles/shared-home-capacity.cmake",
+      "mode": "100644",
+      "sha": "82e5d3d67b57e2920c7ec92816b153db6d33d8ab"
+    },
+    {
+      "original": "scripts/build_shared_home_capacity.py",
+      "path": "docs/waveshare-source-history/native-provider-capacity/source/scripts/build_shared_home_capacity.py",
+      "mode": "100644",
+      "sha": "8d771e3b2a37ccb1eee21e197676a3da627766a9"
+    },
+    {
+      "original": "scripts/native_idf61_candidate.py",
+      "path": "docs/waveshare-source-history/native-provider-capacity/source/scripts/native_idf61_candidate.py",
+      "mode": "100644",
+      "sha": "9897f043683b6093b4868abbdfd793fb0b183597"
+    },
+    {
+      "original": "scripts/run_shared_home_capacity_ci.sh",
+      "path": "docs/waveshare-source-history/native-provider-capacity/source/scripts/run_shared_home_capacity_ci.sh",
+      "mode": "100755",
+      "sha": "2d75876ed054928a9d29a46c924505045766747e"
+    },
+    {
+      "original": "scripts/shared_home_capacity.py",
+      "path": "docs/waveshare-source-history/native-provider-capacity/source/scripts/shared_home_capacity.py",
+      "mode": "100644",
+      "sha": "466aa6bf3cc4fa1aaff988d96ca77d7b48224046"
+    },
+    {
+      "original": "scripts/test_shared_home_capacity.py",
+      "path": "docs/waveshare-source-history/native-provider-capacity/source/scripts/test_shared_home_capacity.py",
+      "mode": "100644",
+      "sha": "3cef82f6fdbe0d7e99ea5184ffeb66bfde283e1c"
+    }
+  ],
+  "scope": "Historical source only, not an active product/workflow."
+}
