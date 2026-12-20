@@ -25,11 +25,22 @@ class SourceTrees(unittest.TestCase):
         self.current=dict(self.capture,**{p:('100644','c'*40) for p in q.NEW})
         self.current[q.PROFILE_TEST] = q.CORRECTED_TEST
         self.history = {q.HISTORY_PREFIX + 'fixture.txt': ('100644', 'e'*40),
-                        q.HISTORY_WORKFLOW: ('100644', 'f'*40)}
+                        q.HISTORY_WORKFLOW: q.ORIGINAL_WORKFLOW}
         self.current.update(self.history)
+        self.current.update(q.RETENTION_FILES)
     def validate(self):q.validate_trees(self.base,self.capture,self.current,self.history)
     def test_history_filter_excludes_active_source(self):
-        self.assertEqual(q.history_inventory(self.current), self.history)
+        self.assertEqual(q.history_inventory(self.current),
+                         {**self.history, q.HISTORY_WORKFLOW: q.RETENTION_FILES[q.HISTORY_WORKFLOW]})
+    def test_changed_retention_code_or_historical_workflow_rejected(self):
+        for path, identity in q.RETENTION_FILES.items():
+            self.current[path] = ('100644', '0' * 40)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'workflow differs'):
+                self.validate()
+            self.current[path] = identity
+        self.history[q.HISTORY_WORKFLOW] = q.RETENTION_FILES[q.HISTORY_WORKFLOW]
+        with self.assertRaisesRegex(ValueError, 'Original workflow differs'):
+            self.validate()
     def test_undeclared_history_path_rejected(self):
         self.current[q.HISTORY_PREFIX + 'unapproved.txt'] = ('100644', 'a'*40)
         with self.assertRaisesRegex(ValueError,'unadmitted'):self.validate()

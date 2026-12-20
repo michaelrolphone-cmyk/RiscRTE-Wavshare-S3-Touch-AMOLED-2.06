@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - .github/workflows/preserve-native-evidence.yml
+      - scripts/recover_native_evidence.py
+      - tests/test_recover_native_evidence.py
       - docs/waveshare-source-history/native-evidence-lock.json
   workflow_dispatch:
 permissions:
@@ -37,27 +39,10 @@ jobs:
           run_id="$(jq -r .run <<<"$entry")"
           mkdir -p "$RUNNER_TEMP/evidence"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" > "$RUNNER_TEMP/native-run.json"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$INPUT_ID" > "$RUNNER_TEMP/native-artifact.json"
           export ENTRY="$entry"
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-          t = Path(os.environ['RUNNER_TEMP'])
-          row = json.loads(os.environ['ENTRY'])
-          run = json.loads((t/'native-run.json').read_bytes())
-          artifact = json.loads((t/'native-artifact.json').read_bytes())
-          assert run['id'] == row['run'] and run['head_sha'] == row['sha']
-          assert run['conclusion'] == 'success' and run['path'] == row['workflow']
-          assert run['repository']['id'] == row['repo_id']
-          assert artifact['id'] == row['id'] and artifact['name'] == row['name']
-          assert artifact['workflow_run']['id'] == row['run']
-          assert artifact['workflow_run']['head_sha'] == row['sha']
-          assert artifact['workflow_run']['repository_id'] == row['repo_id']
-          assert artifact['digest'] == row['digest'] and artifact['size_in_bytes'] == row['bytes']
-          assert artifact['expires_at'] == row['expires_at'] and not artifact['expired']
-          PY
+          python3 -B -m unittest discover -s tests -p test_recover_native_evidence.py
+          python3 -B scripts/recover_native_evidence.py
           target="$RUNNER_TEMP/evidence/original-$INPUT_ID.zip"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$INPUT_ID/zip" > "$target"
           expected="$(jq -r .digest <<<"$entry")"
           printf '%s  %s\n' "${expected#sha256:}" "$target" | sha256sum --check --strict
           test "$(stat -c %s "$target")" = "$(jq -r .bytes <<<"$entry")"

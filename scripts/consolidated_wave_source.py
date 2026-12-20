@@ -18,6 +18,14 @@ NEW = {'scripts/consolidated_wave_source.py', 'tests/test_consolidated_wave_sour
 HISTORY_CAPTURE = '65d4bff3062af4d50e1b6880fce9d391f1c38210'
 HISTORY_WORKFLOW = '.github/workflows/preserve-native-evidence.yml'
 HISTORY_PREFIX = 'docs/waveshare-source-history/'
+# The original inputs expired after the pinned retention run. Admit only
+# this transition to retrieval of the same nested ZIPs from that run.
+ORIGINAL_WORKFLOW = ('100644', '095b7c3c173888db3cb2edf2751b694c02ad6d4a')
+RETENTION_FILES = {
+    HISTORY_WORKFLOW: ('100644', '61c85e958da3d5cbe499f22448d67cbd7f8d2a22'),
+    'scripts/recover_native_evidence.py': ('100644', 'b60770a69952b3612b440b7bf61b8e812101cb10'),
+    'tests/test_recover_native_evidence.py': ('100644', '40833b2527226ccd7649d9b4c26ffe8dbd98f3cd'),
+}
 # Constrain the one main-branch profile test correction to its exact transition.
 # Neither the product profile nor an arbitrary revision of the test is admitted.
 PROFILE_TEST = 'tests/test_native_idf61_profile.py'
@@ -65,9 +73,14 @@ def validate_trees(base, capture, current, history):
     require(len(additions) == 49 and set(base) <= set(capture), 'Original capture coverage differs')
     require(all(capture[p] == entry for p, entry in base.items()), 'Original capture changes main')
     require(not (set(history) & (set(capture) | NEW)), 'History overlaps original source')
-    require(set(current) == set(capture) | NEW | set(history), 'Missing or unadmitted source path')
-    for path, identity in history.items():
+    require(set(current) == set(capture) | NEW | set(history) | set(RETENTION_FILES),
+            'Missing or unadmitted source path')
+    require(history.get(HISTORY_WORKFLOW) == ORIGINAL_WORKFLOW, 'Original workflow differs')
+    for path, identity in RETENTION_FILES.items():
         require(current[path] == identity, 'Archived source or workflow differs: ' + path)
+    for path, identity in history.items():
+        if path != HISTORY_WORKFLOW:
+            require(current[path] == identity, 'Archived source or workflow differs: ' + path)
     require(base.get(PROFILE_TEST) == ORIGINAL_TEST and current.get(PROFILE_TEST) == CORRECTED_TEST,
             'Unexpected native profile test identity')
     for path, identity in capture.items():
