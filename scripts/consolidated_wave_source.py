@@ -18,6 +18,11 @@ NEW = {'scripts/consolidated_wave_source.py', 'tests/test_consolidated_wave_sour
 HISTORY_CAPTURE = '65d4bff3062af4d50e1b6880fce9d391f1c38210'
 HISTORY_WORKFLOW = '.github/workflows/preserve-native-evidence.yml'
 HISTORY_PREFIX = 'docs/waveshare-source-history/'
+# Constrain the one main-branch profile test correction to its exact transition.
+# Neither the product profile nor an arbitrary revision of the test is admitted.
+PROFILE_TEST = 'tests/test_native_idf61_profile.py'
+ORIGINAL_TEST = ('100644', '8950160b9a3952d8a0d9672f9197952de851747d')
+CORRECTED_TEST = ('100644', '538c4306141f976aafcf9371a3d0f887079c68eb')
 INTEGRATION = NEW | {'scripts/qualify_t039_wave_product.py',
     'scripts/qualify_t039_xtensa_relocations.py', 'tests/test_t039_wave_product.py',
     '.github/workflows/t039-wave-product.yml', '.github/workflows/t039-xtensa-relocation.yml',
@@ -63,8 +68,10 @@ def validate_trees(base, capture, current, history):
     require(set(current) == set(capture) | NEW | set(history), 'Missing or unadmitted source path')
     for path, identity in history.items():
         require(current[path] == identity, 'Archived source or workflow differs: ' + path)
+    require(base.get(PROFILE_TEST) == ORIGINAL_TEST and current.get(PROFILE_TEST) == CORRECTED_TEST,
+            'Unexpected native profile test identity')
     for path, identity in capture.items():
-        if path not in INTEGRATION:
+        if path != PROFILE_TEST and path not in INTEGRATION:
             require(current[path] == identity, 'Preserved source differs: ' + path)
     require(all(current[p][0] in ('100644', '100755') for p in INTEGRATION), 'Invalid integration mode')
 

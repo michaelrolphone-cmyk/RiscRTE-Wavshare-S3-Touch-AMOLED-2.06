@@ -11,16 +11,19 @@ import unittest
 from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 import consolidated_wave_source as q
+from test_native_idf61_profile import ProfileControls
 
 class SourceTrees(unittest.TestCase):
     def setUp(self):
         self.base={'production.c':('100644','a'*40)}
+        self.base[q.PROFILE_TEST] = q.ORIGINAL_TEST
         self.base['scripts/package_serial_lifetime.py']=('100644','a'*40)
         integrations=set(q.INTEGRATION-q.NEW)-set(self.base)
         additions=integrations|{f'original/{i}.txt' for i in range(49-len(integrations))}
         assert len(additions)==49
         self.capture=dict(self.base,**{p:('100644','b'*40) for p in additions})
         self.current=dict(self.capture,**{p:('100644','c'*40) for p in q.NEW})
+        self.current[q.PROFILE_TEST] = q.CORRECTED_TEST
         self.history = {q.HISTORY_PREFIX + 'fixture.txt': ('100644', 'e'*40),
                         q.HISTORY_WORKFLOW: ('100644', 'f'*40)}
         self.current.update(self.history)
@@ -41,6 +44,16 @@ class SourceTrees(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'Archived source'):self.validate()
                 self.current[path] = self.history[path]
     def test_union(self):self.validate()
+    def test_profile_test_update_must_match_the_main_correction(self):
+        for identity in (q.ORIGINAL_TEST, ('100755', q.CORRECTED_TEST[1]), ('100644', '0' * 40)):
+            self.current[q.PROFILE_TEST] = identity
+            with self.subTest(identity=identity), self.assertRaisesRegex(ValueError, 'profile test identity'):
+                self.validate()
+
+    def test_rewritten_profile_test_baseline_rejected(self):
+        self.base[q.PROFILE_TEST] = self.capture[q.PROFILE_TEST] = q.CORRECTED_TEST
+        with self.assertRaisesRegex(ValueError, 'profile test identity'):
+            self.validate()
     def test_production_change(self):
         self.current['production.c']=('100644','d'*40)
         with self.assertRaisesRegex(ValueError,'Preserved source'):self.validate()
