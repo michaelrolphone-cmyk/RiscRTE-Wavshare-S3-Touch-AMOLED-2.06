@@ -1,0 +1,237 @@
+name: Waveshare boot-test full image
+on:
+  push:
+    branches: [feat/universal-watch, fix/legacy-boot-fixture-20261017]
+    paths: ['.github/workflows/boot-test.yml', 'scripts/build_boot_test.py', 'scripts/boot_watch_providers.py', 'scripts/boot_watch_apps.py', 'drivers/rtc_pcf85063/**', 'scripts/validate_boot_test.py', 'profiles/shared-home.json', 'profiles/home-artifact.json', 'docs/BOOT_TEST_0.1.8.md', 'drivers/panel_co5300/**', 'drivers/panel_vendor/**', 'native/**', 'scripts/stage_vendor_display.py', 'include/RiscDisplayBackendV1.h', 'drivers/display_rail_axp2101/**', 'drivers/power_axp2101/**', 'include/RiscSpiFrameV1.h', 'include/RiscSpiQuadV1.h', 'include/RiscI2cFunctionV1.h', 'hardware/**', 'scripts/test_boot_pins.py', 'include/RiscPowerRailV1.h', 'include/ProviderLog.h', 'tests/test_vendor_native.py', 'tests/test_panel.c', 'tests/test_rail.c', 'tests/test_power.c']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 56036e51b34e2054600d4465554a101914dec7a4
+          path: .source/runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Watch
+          ref: ec768c7fae6fdb484fef28c6ec87f129b0a7f585
+          path: .source/shared
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Watch
+          ref: 6e82fdcaec0b73ed700d2104cfb4d94f011c19d4
+          path: .source/bridge_shared
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 076f8da38f7dfebdfde6dd5d46e06446470fb828
+          path: .source/home_system
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 1aaf53e23ca9651a5cf9d1debe44941c9d7d0e58
+          path: .source/modern_system
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Productivity
+          ref: 0b8667d64e76a6b4bbd325a1c963405f3af57404
+          path: .source/productivity
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Utilities
+          ref: 377d471d284cf18e13927481362d011bc981dfee
+          path: .source/scanner_utilities
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Watch
+          ref: 2d3df3d50647578987eb209bf7e2b8d722715d00
+          path: .source/diagnostic_shared
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-T-Watch-S3
+          ref: 851b8998e804c57b2c9f42d9f8fd0a69e79f2b41
+          path: .source/controllers
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Drivers
+          ref: 422e1e81a498fb6bdab9abf086325afc05a532dc
+          path: .source/generic
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 14762601b3fa7bbeeac5ed565a6825534bf74dca
+          path: .source/system
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Utilities
+          ref: fc0bdbbbc600ce891e60c44d091fce0586ade7d8
+          path: .source/utilities
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Utilities
+          ref: 80efb298c9ca8d0f62f9a31840c9e51d380b40f6
+          path: .source/service_utilities
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 2c3f44dd773e27e3a142462088a96328119a79e7
+          path: .source/watch_system
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Drivers
+          ref: aac1cb342696e96345d4546e2c69023834c6c8d4
+          path: .source/temporal
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: waveshareteam/ESP32-S3-Touch-AMOLED-2.06
+          ref: b099739ad0e33b34e5fbaae77f02bd84805d79a3
+          path: .source/vendor
+          persist-credentials: false
+          sparse-checkout: examples/arduino/libraries/Arduino_GFX
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test actual shared Home and diagnostic entry points
+        run: |
+          mkdir -p evidence
+          cmp include/RiscSpiFrameV1.h .source/runtime/sdk/driver/RiscSpiFrameV1.h
+          cmp include/RiscSpiQuadV1.h .source/runtime/sdk/driver/RiscSpiQuadV1.h
+          python3 scripts/test_boot_pins.py
+          python -m pip install platformio==6.1.18 pyelftools==0.32 esptool==4.11.0 jsonschema==4.23.0
+          python3 .source/shared/scripts/test_fast_wake_clock.py --system-apps .source/home_system --utilities .source/utilities | tee evidence/home-tests.txt
+          python3 .source/shared/tests/test_stage_product.py
+          python3 .source/shared/scripts/test_return_default.py --runtime .source/runtime --sanitize
+          python3 .source/shared/scripts/test_capabilities.py --sanitize | tee evidence/capabilities.txt
+          python3 .source/shared/scripts/test_viewport.py --sanitize | tee evidence/viewport.txt
+          python3 .source/shared/scripts/check_capability_boundaries.py --provider-root "$PWD"
+          for flags in '' '-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie'; do
+            cc -std=c11 -Wall -Wextra -Werror -Wno-misleading-indentation $flags -I.source/diagnostic_shared/include -I.source/diagnostic_shared/sdk/app -I.source/diagnostic_shared/sdk/driver .source/diagnostic_shared/tests/bringup_test.c .source/diagnostic_shared/apps/clock/viewport.c -o /tmp/bringup-test
+            /tmp/bringup-test | tee -a evidence/diagnostics.txt
+          done
+      - name: Test typed PMIC binding and actual native framed transport
+        run: |
+          cmp include/RiscI2cFunctionV1.h .source/runtime/sdk/hardware/RiscI2cFunctionV1.h
+          bash .source/runtime/test/run_board_test.sh "$PWD/hardware/board.json"
+          bash .source/runtime/test/run_i2c_function_test.sh | tee evidence/pmic-function.txt
+          SANITIZE=1 bash .source/runtime/test/run_i2c_function_test.sh | tee -a evidence/pmic-function.txt
+          bash .source/runtime/test/run_native_spi_test.sh | tee evidence/native-spi.txt
+          SANITIZE=1 bash .source/runtime/test/run_native_spi_test.sh | tee -a evidence/native-spi.txt
+      - name: Test rail readbacks, physical reset policy and framed panel protocol
+        run: |
+          for flags in '' '-DCO5300_BOOT_PROBE=1' '-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie' '-DCO5300_BOOT_PROBE=1 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie'; do
+            for test in test_rail test_panel test_power; do
+              cc -std=c11 -Wall -Wextra -Werror -Wno-misleading-indentation $flags -Iinclude -I.source/shared/sdk/driver -I.source/shared/sdk/app -I.source/shared/include tests/$test.c -o /tmp/$test
+              /tmp/$test | tee -a evidence/panel-power-protocol.txt
+            done
+          done
+      - name: Test actual shared Settings time save and return path
+        run: |
+          python3 tests/test_vendor_native.py
+          python3 tests/test_vendor_native.py --sanitize
+          for flags in '' '-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie'; do
+            cc -std=c11 -Wall -Wextra -Werror $flags -DPORTABLE_RTC_UTC8_DENVER '-DPORTABLE_RETURN_APP="springboard.elf"' -I.source/system/lib/PortableApps/include -I.source/system/lib/NativeApps/include .source/system/Apps/settings.c .source/system/test/native_apps/portable_settings_test.c -o /tmp/settings-test
+            for scenario in 0 20 21 22 23 24 25 26 27 28 29 34 35; do /tmp/settings-test "$scenario"; done
+          done
+      - name: Stage exact vendor display implementation
+        run: |
+          cmp include/RiscDisplayBackendV1.h .source/runtime/sdk/driver/RiscDisplayBackendV1.h
+          python3 scripts/stage_vendor_display.py --vendor .source/vendor --runtime .source/runtime
+          cp vendor-source-hashes.json evidence/
+          cc -std=c11 -Wall -Wextra -Werror -Wno-misleading-indentation -Iinclude -I.source/shared/sdk/driver -I.source/shared/sdk/app -I.source/shared/include -c drivers/panel_vendor/driver.c -o /tmp/vendor-provider.o
+      - name: Compile pinned native Runtime with standalone boot profile
+        run: |
+          cat > .source/runtime/boot-test.ini <<'INI'
+          [platformio]
+          extra_configs = platformio.ini
+          [env:esp32s3-16mb-boot-test]
+          extends = env:esp32s3-16mb-usb
+          lib_ignore = WiFiClientSecure
+          build_flags =
+            ${env:esp32s3.build_flags}
+            -DARDUINO_USB_MODE=1
+            -DARDUINO_USB_CDC_ON_BOOT=1
+            -DRISC_TARGET=\"esp32s3-16mb-boot-test\"
+            -DRISC_INSTALLED_APP_CAPACITY=64
+            -DRISC_PROVIDER_CAPACITY=40
+            -DRISC_APP_POLICY_ROWS=32
+            -DRISC_APP_REQUIREMENT_ROWS=32
+            -DRISC_STAGE_LOGS=1
+            -DRISC_ENABLE_RADIO_IQ=1
+            -DRISC_NATIVE_RECOVERY_GPIO=1
+            -DRISC_RECOVERY_GPIO_PIN=10
+            -DRISC_RECOVERY_GPIO_ACTIVE_HIGH=1
+          custom_radio_iq_target_identity = esp32s3-16mb-boot-test
+          extra_scripts =
+            pre:scripts/reproducible_build.py
+            post:scripts/radio_iq_build.py
+          INI
+          cd .source/runtime
+          pio run --project-conf boot-test.ini -e esp32s3-16mb-boot-test -j 1
+          pio pkg install --global --tool 'platformio/tool-mkspiffs@2.230.0'
+      - name: Verify fixed historical manifest compatibility
+        run: python3 tests/test_legacy_boot_manifest.py --runtime .source/runtime
+      - name: Assemble, admit, unpack and verify full image
+        run: |
+          python3 scripts/build_boot_test.py --runtime .source/runtime --shared .source/shared --diagnostic_shared .source/diagnostic_shared --home_system .source/home_system --modern_system .source/modern_system --productivity .source/productivity --scanner_utilities .source/scanner_utilities --bridge_shared .source/bridge_shared --controllers .source/controllers --generic .source/generic --system .source/system --utilities .source/utilities --service_utilities .source/service_utilities --watch_system .source/watch_system --temporal .source/temporal --native .source/runtime/.pio/build/esp32s3-16mb-boot-test --cc "$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc" --mkspiffs "$HOME/.platformio/packages/tool-mkspiffs/mkspiffs_espressif32_arduino" --output dist/boot-test | tee evidence/assembly.txt
+          python -m esptool --chip esp32s3 image_info .source/runtime/.pio/build/esp32s3-16mb-boot-test/firmware.bin | tee evidence/native-image-info.txt
+          cp docs/BOOT_TEST_0.1.8.md dist/boot-test/README.md
+          cp .source/runtime/boot-test.ini dist/boot-test/native-build.ini
+          cp .source/runtime/.pio/build/esp32s3-16mb-boot-test/firmware.elf dist/boot-test/native-firmware.elf
+          cp -r evidence dist/boot-test/evidence
+          git rev-parse HEAD > dist/boot-test/DEVICE_COMMIT.txt
+          git archive HEAD | gzip > dist/boot-test/device-source.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Waveshare-0.1.8-vendor-display-full-image
+          path: |
+            dist/boot-test/*-full-0x0.bin
+            dist/boot-test/README.md
+            dist/boot-test/build.json
+            dist/boot-test/components/ready-apps.json
+            dist/boot-test/components/ble-hid/
+            dist/boot-test/SHA256SUMS.txt
+            dist/boot-test/shared-home-staging.json
+            dist/boot-test/negative-admission.json
+            dist/boot-test/validation*.log
+            dist/boot-test/evidence/
+            dist/boot-test/native-build.ini
+            dist/boot-test/native-firmware.elf
+            dist/boot-test/DEVICE_COMMIT.txt
+            dist/boot-test/device-source.tar.gz
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: boot-test-failure-evidence
+          path: |
+            evidence/
+            dist/boot-test/validation*.log
+          retention-days: 7

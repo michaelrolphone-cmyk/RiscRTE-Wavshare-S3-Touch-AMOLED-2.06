@@ -1,0 +1,27 @@
+{
+  "pr": 14,
+  "head": "6aebe5fd7c200b79c828773c9dda2078140f4150",
+  "reported_base": "b9862e1379813a0914d4926ef59a3feb6fcf656a",
+  "root": "docs/waveshare-source-history/legacy-boot-schema",
+  "files": [
+    {
+      "original": ".github/workflows/boot-test.yml",
+      "path": "docs/waveshare-source-history/legacy-boot-schema/source/.github/workflows/boot-test.yml",
+      "mode": "100644",
+      "sha": "1f41e39c139e4ad879d69536bc23ab11a1eb57df"
+    },
+    {
+      "original": "scripts/build_boot_test.py",
+      "path": "docs/waveshare-source-history/legacy-boot-schema/source/scripts/build_boot_test.py",
+      "mode": "100644",
+      "sha": "4142d35d208b54d9ffec4a6543659efe8f19819e"
+    },
+    {
+      "original": "tests/test_legacy_boot_manifest.py",
+      "path": "docs/waveshare-source-history/legacy-boot-schema/source/tests/test_legacy_boot_manifest.py",
+      "mode": "100644",
+      "sha": "d1b7a1406bdf4ee851b1f9874391575fc3459dfd"
+    }
+  ],
+  "scope": "Historical source only, not an active product/workflow."
+}

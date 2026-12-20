@@ -1,0 +1,57 @@
+{
+  "pr": 32,
+  "head": "85072dad3e78ee8504d8db56071fda33ffa6932c",
+  "reported_base": "97ca6157aa9c3bba7c7fee3858aa7d0ff896d13b",
+  "root": "docs/waveshare-source-history/wifi-external-volume",
+  "files": [
+    {
+      "original": ".github/workflows/shared-wifi-native.yml",
+      "path": "docs/waveshare-source-history/wifi-external-volume/source/.github/workflows/shared-wifi-native.yml",
+      "mode": "100644",
+      "sha": "2c6db44011bf0cbb66cddf3570557e2c75de8bba"
+    },
+    {
+      "original": "docs/shared-wifi-native/README.md",
+      "path": "docs/waveshare-source-history/wifi-external-volume/source/docs/shared-wifi-native/README.md",
+      "mode": "100644",
+      "sha": "c615e46e450b2b223565ff50270a1774b604ced4"
+    },
+    {
+      "original": "docs/shared-wifi-native/source-pins.json",
+      "path": "docs/waveshare-source-history/wifi-external-volume/source/docs/shared-wifi-native/source-pins.json",
+      "mode": "100644",
+      "sha": "edcb1ec950eaddd7b9fd7b84ff730efe63978559"
+    },
+    {
+      "original": "profiles/shared-wifi-native.cmake",
+      "path": "docs/waveshare-source-history/wifi-external-volume/source/profiles/shared-wifi-native.cmake",
+      "mode": "100644",
+      "sha": "d53e9e6b1ca63d8ee97e288b13786885fd25e03a"
+    },
+    {
+      "original": "scripts/build_shared_wifi_native.py",
+      "path": "docs/waveshare-source-history/wifi-external-volume/source/scripts/build_shared_wifi_native.py",
+      "mode": "100644",
+      "sha": "3e310932ca521e72aeb62e6c522459a21a865e57"
+    },
+    {
+      "original": "scripts/run_shared_wifi_native_ci.sh",
+      "path": "docs/waveshare-source-history/wifi-external-volume/source/scripts/run_shared_wifi_native_ci.sh",
+      "mode": "100644",
+      "sha": "cb8ebe5c53793d13725d53036f4644fbf683f97f"
+    },
+    {
+      "original": "scripts/shared_wifi_native.py",
+      "path": "docs/waveshare-source-history/wifi-external-volume/source/scripts/shared_wifi_native.py",
+      "mode": "100644",
+      "sha": "256bbfac05510184f3adca60fa7f1c6e389768e7"
+    },
+    {
+      "original": "scripts/test_shared_wifi_native.py",
+      "path": "docs/waveshare-source-history/wifi-external-volume/source/scripts/test_shared_wifi_native.py",
+      "mode": "100644",
+      "sha": "601f664ba0e379cae5033cd87512a845b2552a16"
+    }
+  ],
+  "scope": "Historical source only, not an active product/workflow."
+}

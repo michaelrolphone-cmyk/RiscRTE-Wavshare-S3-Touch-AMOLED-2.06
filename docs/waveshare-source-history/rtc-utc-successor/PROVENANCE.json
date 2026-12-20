@@ -1,0 +1,27 @@
+{
+  "pr": 30,
+  "head": "6f1cb91fd6441c167c1665dab5eed81e0e410c7e",
+  "reported_base": "a6a85f7100aae7221e116a0e00200ea982338390",
+  "root": "docs/waveshare-source-history/rtc-utc-successor",
+  "files": [
+    {
+      "original": ".github/workflows/rtc-utc.yml",
+      "path": "docs/waveshare-source-history/rtc-utc-successor/source/.github/workflows/rtc-utc.yml",
+      "mode": "100644",
+      "sha": "c3938b28e642f68575aabb51d7e46efdd359c6f3"
+    },
+    {
+      "original": "drivers/rtc_pcf85063/driver.c",
+      "path": "docs/waveshare-source-history/rtc-utc-successor/source/drivers/rtc_pcf85063/driver.c",
+      "mode": "100644",
+      "sha": "56847ca9ab993eaf9f691e86d4c6874ae9c2e818"
+    },
+    {
+      "original": "profiles/rtc-utc-package.json",
+      "path": "docs/waveshare-source-history/rtc-utc-successor/source/profiles/rtc-utc-package.json",
+      "mode": "100644",
+      "sha": "f46a7d06b8c933622fe580b186970cf1d8b96c3d"
+    }
+  ],
+  "scope": "Historical source only, not an active product/workflow."
+}

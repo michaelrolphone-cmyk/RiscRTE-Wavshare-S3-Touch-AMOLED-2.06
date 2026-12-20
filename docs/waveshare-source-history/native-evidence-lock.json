@@ -1,0 +1,49 @@
+{
+  "scope": "Exact copies within the originating repository's Actions evidence. No release, deployment, flash or new qualification.",
+  "inputs": [
+    {
+      "id": 13062911920,
+      "run": 41255305056,
+      "sha": "a6a85f7100aae7221e116a0e00200ea982338390",
+      "name": "shared-host-native-a6a85f7100aae7221e116a0e00200ea982338390-pull_request",
+      "bytes": 86133014,
+      "digest": "sha256:aae8665d9240bd49dbdae89f250525ccea6cabc44215133248ee1a2c7b19d1d6",
+      "expires_at": "2026-12-01T00:14:27Z",
+      "workflow": ".github/workflows/shared-app-native.yml",
+      "repo_id": 1414866299
+    },
+    {
+      "id": 13160423506,
+      "run": 41483518097,
+      "sha": "97ca6157aa9c3bba7c7fee3858aa7d0ff896d13b",
+      "name": "shared-home-capacity-97ca6157aa9c3bba7c7fee3858aa7d0ff896d13b-push",
+      "bytes": 99841293,
+      "digest": "sha256:a25cec8fef1e5cf2cd0fb7e45b793440374a5ae399d870a57b63ab7c95801ab0",
+      "expires_at": "2026-12-02T16:45:46Z",
+      "workflow": ".github/workflows/shared-home-capacity.yml",
+      "repo_id": 1414866299
+    },
+    {
+      "id": 13160628709,
+      "run": 41483526123,
+      "sha": "97ca6157aa9c3bba7c7fee3858aa7d0ff896d13b",
+      "name": "shared-home-capacity-97ca6157aa9c3bba7c7fee3858aa7d0ff896d13b-pull_request",
+      "bytes": 99841180,
+      "digest": "sha256:cb71d8bf9ea36a264b44195439ebc31e74042351df912cdc9fefc7664e086286",
+      "expires_at": "2026-12-02T16:48:44Z",
+      "workflow": ".github/workflows/shared-home-capacity.yml",
+      "repo_id": 1414866299
+    },
+    {
+      "id": 13417387630,
+      "run": 42033641272,
+      "sha": "85072dad3e78ee8504d8db56071fda33ffa6932c",
+      "name": "shared-wifi-native-85072dad3e78ee8504d8db56071fda33ffa6932c-pull_request",
+      "bytes": 101303542,
+      "digest": "sha256:622dc0753eecaf556b736b898cde19d7de04e0f2c4e39997325e86e1e5763186",
+      "expires_at": "2026-12-05T13:20:37Z",
+      "workflow": ".github/workflows/shared-wifi-native.yml",
+      "repo_id": 1414866299
+    }
+  ]
+}
